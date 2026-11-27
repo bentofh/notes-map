@@ -10,6 +10,28 @@
 
 </div>
 
+## Installation
+
+**From Obsidian:** open *Settings → Community plugins → Browse*, search for **Notes Map**, then select
+*Install* and *Enable*.
+
+**Manual:** download `main.js`, `manifest.json` and `styles.css` from the
+[latest release](https://github.com/bentofh/notes-map/releases/latest), copy them to
+`<your vault>/.obsidian/plugins/notes-map/`, reload Obsidian and enable **Notes Map** under
+*Settings → Community plugins*.
+
+## Usage
+
+1. In a folder, create a hub note named after the folder with a leading `_` (folder `Astronomy` → `_Astronomy.md`).
+2. In the hub, write the tree as a nested list under a `## Mapa` heading. Use `[[Note]]` for notes in the same
+   folder and plain text for groups.
+3. Open the map with the ribbon icon, the **Notes Map: Abrir mapa** command, or by right-clicking the folder and
+   choosing **Abrir Notes Map**.
+4. Click a card to highlight its path. Double-click a note to read it and mark it as reviewed. New or changed
+   notes are yellow, reviewed notes are cyan.
+
+The interface is in Portuguese. The detailed guide below (in Portuguese) covers note format, controls and rules.
+
 ## O que ele faz
 
 - Monta o mapa a partir de uma lista simples escrita em uma nota.
@@ -112,8 +134,7 @@ conteúdo*. A exportação cria `_Mapa <matéria>.txt` na própria pasta.
 
 ## Instalação manual
 
-1. Baixe `main.js`, `manifest.json` e `styles.css` da página de *Releases* (quando houver uma versão publicada),
-   ou compile o projeto.
+1. Baixe `main.js`, `manifest.json` e `styles.css` da página de *Releases*, ou compile o projeto.
 2. Copie os três para `<seu cofre>/.obsidian/plugins/notes-map/`.
 3. Ative **Notes Map** em *Configurações → Plugins da comunidade*.
 
