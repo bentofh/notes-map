@@ -15,7 +15,7 @@ import {
   linhasConteudo,
   marcarConteudo,
 } from "./model";
-import type WikiMapaPlugin from "./main";
+import type NotesMapPlugin from "./main";
 
 export class NotaModal extends Modal {
   private comp = new Component();
@@ -23,7 +23,7 @@ export class NotaModal extends Modal {
   private texto = "";
 
   constructor(
-    private readonly plugin: WikiMapaPlugin,
+    private readonly plugin: NotesMapPlugin,
     private readonly arquivo: TFile,
     private readonly titulo: string,
     private readonly aoMudar: () => void,

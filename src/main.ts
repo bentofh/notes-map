@@ -1,7 +1,7 @@
-// Plugin Wiki Mapa: abre a aba, guarda matéria / visto / recolhidos e acompanha rename.
+// Plugin Notes Map: abre a aba, guarda matéria / visto / recolhidos e acompanha rename.
 
 import { Notice, Plugin, TAbstractFile, TFile, TFolder } from "obsidian";
-import { TIPO_VISTA, temSecaoMapa, WikiMapaView } from "./view";
+import { TIPO_VISTA, temSecaoMapa, NotesMapView } from "./view";
 
 export interface DadosWiki {
   materia: string;
@@ -52,7 +52,7 @@ function normalizarDados(bruto: unknown): DadosWiki {
   return dados;
 }
 
-export default class WikiMapaPlugin extends Plugin {
+export default class NotesMapPlugin extends Plugin {
   dados: DadosWiki = dadosIniciais();
   private fila: Promise<void> = Promise.resolve();
 
@@ -68,7 +68,7 @@ export default class WikiMapaPlugin extends Plugin {
         if (!(arquivo instanceof TFolder)) return;
         menu.addItem((item) =>
           item
-            .setTitle("Abrir Wiki Mapa")
+            .setTitle("Abrir Notes Map")
             .setIcon("map")
             .onClick(() => {
               void this.abrirPasta(arquivo);
@@ -76,7 +76,7 @@ export default class WikiMapaPlugin extends Plugin {
         );
       })
     );
-    this.registerView(TIPO_VISTA, (leaf) => new WikiMapaView(leaf, this));
+    this.registerView(TIPO_VISTA, (leaf) => new NotesMapView(leaf, this));
     this.addRibbonIcon("map", "Abrir mapa", () => {
       void this.abrir();
     });
@@ -90,7 +90,7 @@ export default class WikiMapaPlugin extends Plugin {
     const registrar = (
       id: string,
       name: string,
-      run: (vista: WikiMapaView) => void
+      run: (vista: NotesMapView) => void
     ): void => {
       this.addCommand({
         id,
@@ -131,12 +131,12 @@ export default class WikiMapaPlugin extends Plugin {
     }
   }
 
-  private vistaPronta(): WikiMapaView | null {
-    const ativa = this.app.workspace.getActiveViewOfType(WikiMapaView);
+  private vistaPronta(): NotesMapView | null {
+    const ativa = this.app.workspace.getActiveViewOfType(NotesMapView);
     if (ativa?.temArvore()) return ativa;
     for (const leaf of this.app.workspace.getLeavesOfType(TIPO_VISTA)) {
       const view = leaf.view;
-      if (view instanceof WikiMapaView && view.temArvore()) return view;
+      if (view instanceof NotesMapView && view.temArvore()) return view;
     }
     return null;
   }
@@ -175,7 +175,7 @@ export default class WikiMapaPlugin extends Plugin {
     void this.salvar();
     await this.abrir();
     const view = this.app.workspace.getLeavesOfType(TIPO_VISTA)[0]?.view;
-    if (view instanceof WikiMapaView) await view.mostrar(caminho);
+    if (view instanceof NotesMapView) await view.mostrar(caminho);
   }
 
   // A chave de `seen` é o caminho NFC. No macOS o vault pode entregar NFD.

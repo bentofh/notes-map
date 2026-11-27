@@ -1,6 +1,6 @@
 <div align="center">
 
-# Wiki Mapa
+# Notes Map
 
 **Transforme uma pasta de notas do Obsidian em um mapa mental de revisão.**
 
@@ -72,8 +72,8 @@ erros: 2
 
 ### 3. Abra o mapa
 
-Use o ícone de mapa na faixa lateral, o comando **Wiki Mapa: Abrir mapa** ou clique com o botão direito na
-pasta e escolha **Abrir Wiki Mapa**.
+Use o ícone de mapa na faixa lateral, o comando **Notes Map: Abrir mapa** ou clique com o botão direito na
+pasta e escolha **Abrir Notes Map**.
 
 ## Revisando
 
@@ -114,8 +114,8 @@ conteúdo*. A exportação cria `_Mapa <matéria>.txt` na própria pasta.
 
 1. Baixe `main.js`, `manifest.json` e `styles.css` da página de *Releases* (quando houver uma versão publicada),
    ou compile o projeto.
-2. Copie os três para `<seu cofre>/.obsidian/plugins/wiki-mapa/`.
-3. Ative **Wiki Mapa** em *Configurações → Plugins da comunidade*.
+2. Copie os três para `<seu cofre>/.obsidian/plugins/notes-map/`.
+3. Ative **Notes Map** em *Configurações → Plugins da comunidade*.
 
 ## Desenvolvimento
 

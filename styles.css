@@ -1,4 +1,4 @@
-/* Wiki Mapa. Usa as variáveis do tema do Obsidian. */
+/* Notes Map. Usa as variáveis do tema do Obsidian. */
 
 /* hover legível em qualquer tema */
 .wm-mapa {
@@ -128,8 +128,8 @@
   }
 }
 
-/* Wiki Mapa: barra no fluxo (não cobre o mapa); o contêiner ocupa a aba. */
-.workspace-leaf-content[data-type="wiki-mapa"] .view-content.wm-raiz {
+/* Notes Map: barra no fluxo (não cobre o mapa); o contêiner ocupa a aba. */
+.workspace-leaf-content[data-type="notes-map"] .view-content.wm-raiz {
   display: flex;
   flex-direction: column;
   height: 100%;

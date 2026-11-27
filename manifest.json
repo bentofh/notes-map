@@ -1,6 +1,6 @@
 {
-  "id": "wiki-mapa",
-  "name": "Wiki Mapa",
+  "id": "notes-map",
+  "name": "Notes Map",
   "version": "0.1.0",
   "minAppVersion": "1.8.0",
   "description": "Mind map of the notes in a folder, built from a hub note, with review tracking.",

@@ -26,9 +26,9 @@ import {
 } from "./model";
 import { dispor } from "./layout";
 import { confirmarRevisao, NotaModal } from "./nota";
-import type WikiMapaPlugin from "./main";
+import type NotesMapPlugin from "./main";
 
-export const TIPO_VISTA = "wiki-mapa";
+export const TIPO_VISTA = "notes-map";
 
 const ATRASO_MS = 200;
 const ARRASTE_PX = 5;
@@ -199,7 +199,7 @@ function modeloVisivel(
   return { nodes: desenhados, edges, contentRight, contentBottom };
 }
 
-export class WikiMapaView extends ItemView {
+export class NotesMapView extends ItemView {
   private ui: Ui | null = null;
   private zoom: PanZoom | null = null;
   private materias: Materia[] = [];
@@ -232,7 +232,7 @@ export class WikiMapaView extends ItemView {
 
   constructor(
     leaf: WorkspaceLeaf,
-    private readonly plugin: WikiMapaPlugin
+    private readonly plugin: NotesMapPlugin
   ) {
     super(leaf);
   }
@@ -242,7 +242,7 @@ export class WikiMapaView extends ItemView {
   }
 
   override getDisplayText(): string {
-    return "Wiki Mapa";
+    return "Notes Map";
   }
 
   override getIcon() {
@@ -295,7 +295,7 @@ export class WikiMapaView extends ItemView {
       () => {
         void this.redesenhar(false);
       },
-      () => this.app.workspace.getMostRecentLeaf()?.view instanceof WikiMapaView
+      () => this.app.workspace.getMostRecentLeaf()?.view instanceof NotesMapView
     );
     this.janelaNota = modal;
     modal.open();
