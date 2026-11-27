@@ -1,0 +1,293 @@
+/* Wiki Mapa. Usa as variáveis do tema do Obsidian. */
+
+/* hover legível em qualquer tema */
+.wm-mapa {
+  --mm-hover: color-mix(
+    in srgb,
+    var(--background-primary),
+    var(--interactive-accent) 18%
+  );
+}
+
+.mm-link {
+  fill: none;
+  opacity: 0.3;
+}
+
+.mm-link.mm-dim {
+  opacity: 0.05;
+}
+
+.mm-link.mm-hot {
+  opacity: 0.95;
+}
+
+.mm-node {
+  cursor: pointer;
+}
+
+.mm-node.mm-dim {
+  opacity: 0.18;
+}
+
+.mm-node .mm-box {
+  fill: var(--background-secondary);
+  stroke-width: 1.5;
+}
+
+/* resultado da busca */
+.mm-node.mm-hit {
+  opacity: 1;
+}
+
+.mm-node.mm-hit .mm-box {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px var(--interactive-accent));
+}
+
+.mm-t1 {
+  font-weight: 700;
+  fill: var(--text-normal);
+}
+
+.mm-t2 {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.mm-meta {
+  fill: var(--text-faint);
+  font-size: 9.5px;
+}
+
+.mm-toggle {
+  cursor: pointer;
+}
+
+.mm-toggle circle {
+  fill: var(--background-secondary);
+  stroke: var(--text-faint);
+}
+
+.mm-toggle:hover circle {
+  fill: var(--mm-hover);
+  stroke: var(--text-normal);
+}
+
+.mm-toggle text {
+  fill: var(--text-normal);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* ramo recolhido */
+.mm-toggle.mm-collapsed circle {
+  fill: var(--interactive-accent);
+  stroke: var(--interactive-accent);
+}
+
+.mm-toggle.mm-collapsed text {
+  fill: var(--text-on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mm-link,
+  .mm-node {
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .mm-node {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .mm-node .mm-box,
+  .mm-toggle circle,
+  .mm-toggle text {
+    transition:
+      fill 300ms ease,
+      stroke 300ms ease,
+      stroke-width 300ms ease,
+      filter 300ms ease,
+      height 300ms ease,
+      y 300ms ease;
+  }
+
+  @starting-style {
+    .mm-node {
+      opacity: 0;
+      transform: scaleY(0.97);
+    }
+
+    .mm-link {
+      opacity: 0;
+    }
+  }
+}
+
+/* Wiki Mapa: barra no fluxo (não cobre o mapa); o contêiner ocupa a aba. */
+.workspace-leaf-content[data-type="wiki-mapa"] .view-content.wm-raiz {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.wm-raiz {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.wm-barra {
+  flex: 0 0 auto;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.wm-barra select,
+.wm-barra input,
+.wm-barra button {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.wm-barra .wm-seletor {
+  flex: 0 1 220px;
+  max-width: 240px;
+  min-width: 120px;
+}
+
+.wm-barra .wm-busca {
+  flex: 1 1 140px;
+  min-width: 100px;
+  max-width: 280px;
+}
+
+.wm-barra .wm-botao {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.wm-barra button.wm-on {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.wm-mapa {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.wm-mapa.wm-arrastando {
+  cursor: grabbing;
+}
+
+.wm-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wm-aviso {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+.wm-aviso.wm-visivel {
+  display: flex;
+}
+
+.wm-aviso.wm-erro {
+  color: var(--text-error);
+}
+
+.wm-mapa .mm-node.wm-novo .mm-box {
+  fill: color-mix(in srgb, #f1c40f 20%, var(--background-secondary));
+  stroke: #f1c40f;
+}
+
+.wm-mapa .mm-node.wm-visto .mm-box {
+  fill: color-mix(in srgb, #1abc9c 20%, var(--background-secondary));
+  stroke: #1abc9c;
+}
+
+.wm-mapa .mm-node.mm-hit .mm-box {
+  stroke: var(--interactive-accent);
+  stroke-width: 3;
+}
+
+/* Janela da nota: ~760px, corpo com rolagem, botões fora da rolagem. */
+.modal.wm-janela {
+  width: min(760px, 92vw);
+  max-width: 92vw;
+}
+
+.modal.wm-janela .wm-nota {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(85vh - 5.5rem);
+}
+
+.wm-nota-acoes {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.wm-nota-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(85vh - 11rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.modal.wm-confirma {
+  width: min(440px, 92vw);
+}
+
+.wm-confirma-texto {
+  margin: 0 0 16px;
+}
+
+.wm-confirma-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

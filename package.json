@@ -1,0 +1,20 @@
+{
+  "name": "wiki-mapa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mind map of the notes in a folder, built from a hub note, with review tracking.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "test": "vitest run",
+    "build": "npm run typecheck && node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.2",
+    "esbuild": "0.28.2",
+    "obsidian": "1.13.1",
+    "typescript": "6.0.3",
+    "vitest": "5.0.1"
+  }
+}

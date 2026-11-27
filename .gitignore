@@ -1,0 +1,29 @@
+# Dependências e build
+node_modules/
+main.js
+dist/
+data.json
+
+# Sistema, editores e temporários
+.DS_Store
+*.log
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/
+.env*
+
+# Arquivos locais de assistentes de IA
+.claude/
+CLAUDE*.md
+AGENTS.md
+GEMINI.md
+.mcp.json
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.github/copilot-instructions.md
