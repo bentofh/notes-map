@@ -2,74 +2,67 @@
 
 # Notes Map
 
-**Transforme uma pasta de notas do Obsidian em um mapa mental de revisão.**
+**Turn a folder of Obsidian notes into a review mind map.**
 
-*Turn a folder of Obsidian notes into a review mind map. Interface in Portuguese. Desktop only.*
+**English** · [Português](README.pt-BR.md)
 
-![Mapa mental de uma matéria](docs/mapa.png)
+*The interface is in Portuguese. Desktop only.*
+
+![Mind map of a subject](docs/mapa.png)
 
 </div>
 
+## What it does
+
+- Builds the map from a simple list written in one note.
+- Shows what is new or changed in **yellow** and what you have already reviewed in **cyan**.
+- Adds up each note's error counter all the way to the root.
+- Does not modify your notes and does not use the network.
+
 ## Installation
 
-**From Obsidian:** open *Settings → Community plugins → Browse*, search for **Notes Map**, then select
-*Install* and *Enable*.
+**From Obsidian** (once the plugin is listed in the community directory): open *Settings → Community plugins →
+Browse*, search for **Notes Map**, then install and enable it.
 
-**Manual:** download `main.js`, `manifest.json` and `styles.css` from the
-[latest release](https://github.com/bentofh/notes-map/releases/latest), copy them to
-`<your vault>/.obsidian/plugins/notes-map/`, reload Obsidian and enable **Notes Map** under
-*Settings → Community plugins*.
+**Manual:**
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/bentofh/notes-map/releases/latest).
+2. Copy the three files to `<your vault>/.obsidian/plugins/notes-map/`.
+3. Reload Obsidian and enable **Notes Map** under *Settings → Community plugins*.
 
 ## Usage
 
-1. In a folder, create a hub note named after the folder with a leading `_` (folder `Astronomy` → `_Astronomy.md`).
-2. In the hub, write the tree as a nested list under a `## Mapa` heading. Use `[[Note]]` for notes in the same
-   folder and plain text for groups.
-3. Open the map with the ribbon icon, the **Notes Map: Abrir mapa** command, or by right-clicking the folder and
-   choosing **Abrir Notes Map**.
-4. Click a card to highlight its path. Double-click a note to read it and mark it as reviewed. New or changed
-   notes are yellow, reviewed notes are cyan.
+The plugin looks for specific Portuguese headings in your notes. Type them exactly as shown.
 
-The interface is in Portuguese. The detailed guide below (in Portuguese) covers note format, controls and rules.
+### 1. Create the hub
 
-## O que ele faz
-
-- Monta o mapa a partir de uma lista simples escrita em uma nota.
-- Mostra em **amarelo** o que é novo ou mudou e em **ciano** o que já foi revisto.
-- Soma o contador de erros de cada nota até a raiz.
-- Não altera suas notas e não usa rede.
-
-## Começando em 3 passos
-
-### 1. Crie o hub
-
-Em uma pasta (a "matéria"), crie uma nota com o nome da pasta precedido de `_`:
+In a folder (the "subject"), create a note named after the folder with a leading `_`:
 
 ```text
-Astronomia/
-├── _Astronomia.md   ← hub
-├── Mercúrio.md
-├── Vênus.md
-└── Júpiter.md
+Astronomy/
+├── _Astronomy.md   ← hub
+├── Mercury.md
+├── Venus.md
+└── Jupiter.md
 ```
 
-No hub, escreva a árvore na seção `## Mapa`:
+In the hub, write the tree under a `## Mapa` heading:
 
 ```markdown
 ## Mapa
-- Sistema Solar
-  - Rochosos
-    - [[Mercúrio]]
-    - [[Vênus]]
-  - Gigantes
-    - [[Júpiter|O gigante]]
+- Solar System
+  - Rocky
+    - [[Mercury]]
+    - [[Venus]]
+  - Giants
+    - [[Jupiter|The giant]]
 ```
 
-`[[Nota]]` vira um card de nota. Texto comum vira um agrupador.
+`[[Note]]` becomes a note card. Plain text becomes a group.
 
-### 2. Escreva as notas
+### 2. Write the notes
 
-Todas as partes são opcionais:
+Every part is optional:
 
 ```markdown
 ---
@@ -77,68 +70,63 @@ erros: 2
 ---
 
 > [!summary]
-> Atmosfera densa e efeito estufa intenso.
+> Dense atmosphere and a strong greenhouse effect.
 
 ## O que a banca cobra
-- É o planeta mais quente.
+- It is the hottest planet.
 
 ## Pegadinhas
-- Um dia dura mais que um ano.
+- One day is longer than one year.
 ```
 
-| Parte | Para que serve |
+| Part | Purpose |
 |---|---|
-| `erros:` | contador exibido no card e somado nos agrupadores |
-| `> [!summary]` | resumo exibido no card |
-| `## O que a banca cobra` e `## Pegadinhas…` | junto com o resumo, definem se a nota mudou |
+| `erros:` | error counter shown on the card and added up on groups |
+| `> [!summary]` | summary shown on the card |
+| `## O que a banca cobra` (what the exam asks) and `## Pegadinhas…` (traps) | together with the summary, define whether the note has changed |
 
-### 3. Abra o mapa
+### 3. Open the map
 
-Use o ícone de mapa na faixa lateral, o comando **Notes Map: Abrir mapa** ou clique com o botão direito na
-pasta e escolha **Abrir Notes Map**.
+Use the map icon in the ribbon, the **Notes Map: Abrir mapa** (open map) command, or right-click the folder and
+choose **Abrir Notes Map**.
 
-## Revisando
+## Reviewing
 
-Dê um duplo clique em uma nota para lê-la sem sair do mapa. As linhas novas aparecem marcadas com 🆕.
-Ao terminar, use **Marcar como revisto**.
+Double-click a note to read it without leaving the map. New lines are marked with 🆕. When you are done, use
+**Marcar como revisto** (mark as reviewed).
 
-![Janela de revisão de uma nota](docs/nota.png)
+![Note review window](docs/nota.png)
 
-Clique em um card para destacar o caminho da raiz até ele.
+Click a card to highlight the path from the root to it.
 
-![Caminho destacado até um card](docs/destaque.png)
+![Highlighted path to a card](docs/destaque.png)
 
-<sub>Imagens geradas com o código do plugin, dados fictícios e um tema escuro simulado. A aparência segue o tema do seu Obsidian.</sub>
+<sub>Images generated with the plugin code, fictional data and a simulated dark theme. The appearance follows your
+Obsidian theme.</sub>
 
-## Controles
+## Controls
 
-| Ação | Resultado |
+| Action | Result |
 |---|---|
-| Clique em um card | destaca o caminho; clique no fundo para limpar |
-| Duplo clique em uma nota | abre a janela de revisão |
-| `+` / `−` no card | expande ou recolhe o ramo |
-| Botão direito em um card com filhos | destaca a partir dali |
-| Arrastar / rolar | move e aplica zoom |
+| Click a card | highlights the path; click the background to clear |
+| Double-click a note | opens the review window |
+| `+` / `−` on a card | expands or collapses the branch |
+| Right-click a card with children | focuses from that point |
+| Drag / scroll | pans and zooms |
 
-A barra superior permite trocar de matéria, buscar, expandir ou recolher tudo, mostrar só os amarelos e
-enquadrar o mapa.
+The top bar lets you switch subjects, search, expand or collapse everything, show only yellow cards and fit the map.
 
-**Comandos:** *Marcar todo o mapa como revisto*, *Exportar mapa em texto* e *Exportar mapa em texto com
-conteúdo*. A exportação cria `_Mapa <matéria>.txt` na própria pasta.
+**Commands:** *Marcar todo o mapa como revisto* (mark the whole map as reviewed), *Exportar mapa em texto* (export
+map as text) and *Exportar mapa em texto com conteúdo* (export with content). Exporting creates
+`_Mapa <subject>.txt` in the folder itself.
 
-## Regras do mapa
+## Map rules
 
-- Entram os arquivos `.md` da própria pasta (sem subpastas) cujo nome não começa com `_`.
-- Notas não citadas aparecem em **Sem classificação**.
-- Uma nota inexistente ou citada duas vezes gera um aviso de erro.
+- Includes the `.md` files in the folder itself (no subfolders) whose names do not start with `_`.
+- Notes not listed in the hub appear under **Sem classificação** (unclassified).
+- A missing note, or one listed twice, produces an error notice.
 
-## Instalação manual
-
-1. Baixe `main.js`, `manifest.json` e `styles.css` da página de *Releases*, ou compile o projeto.
-2. Copie os três para `<seu cofre>/.obsidian/plugins/notes-map/`.
-3. Ative **Notes Map** em *Configurações → Plugins da comunidade*.
-
-## Desenvolvimento
+## Development
 
 ```bash
 npm ci
@@ -146,6 +134,6 @@ npm test
 npm run build
 ```
 
-## Licença e créditos
+## License and credits
 
-[MIT](LICENSE). Derivado de [markdown-mindmap](https://github.com/kikocastro/markdown-mindmap), de Kiko Castro.
+[MIT](LICENSE). Derived from [markdown-mindmap](https://github.com/kikocastro/markdown-mindmap), by Kiko Castro.
